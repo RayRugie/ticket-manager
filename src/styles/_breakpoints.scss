@@ -1,0 +1,39 @@
+// Breakpoint mixins for consistent responsive design
+@mixin desktop {
+  @media (max-width: 1200px) { @content; }
+}
+
+@mixin tablet {
+  @media (max-width: 900px) { @content; }
+}
+
+@mixin mobile {
+  @media (max-width: 600px) { @content; }
+}
+
+@mixin small-mobile {
+  @media (max-width: 400px) { @content; }
+}
+
+// Utility mixins for common responsive patterns
+@mixin flex-responsive {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@mixin container-padding {
+  padding: 2rem;
+  
+  @include tablet {
+    padding: 1.5rem;
+  }
+  
+  @include mobile {
+    padding: 1rem;
+  }
+  
+  @include small-mobile {
+    padding: 0.8rem;
+  }
+}
