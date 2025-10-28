@@ -30,7 +30,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
         if (error) throw error;
         notify.success("Signup successful! Check your email to confirm.");
       } else {
-        const { data, error } = await supaAuth.login(email, password);
+        const { error } = await supaAuth.login(email, password);
         if (error) throw error;
         notify.success("Login successful! Redirecting...");
 
